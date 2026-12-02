@@ -154,10 +154,7 @@ func (h GroupHandler) Patch(r *http.Request, id string, operations []scim.PatchO
 	slog.Info("PATCH /v2/Groups", "id", id, "operations", operations)
 
 	for _, op := range operations {
-		switch op.Path.String() {
-		case "members":
-			continue
-		default:
+		if op.Path == nil || op.Path.AttributePath.AttributeName != "members" { // Only care about operations targeting the members attribute
 			return scim.Resource{}, scimerrors.ScimError{Status: http.StatusNotImplemented, Detail: "Only membership changes are allowed"}
 		}
 	}
@@ -189,6 +186,27 @@ func (h GroupHandler) Patch(r *http.Request, id string, operations []scim.PatchO
 
 	// members are guaranteed to be multivalued
 	for _, op := range operations {
+		if op.Path.ValueExpression != nil {
+			expr, ok := op.Path.ValueExpression.(*scim_filter_parser.AttributeExpression)
+
+			if ok && expr.AttributePath.AttributeName == "value" && expr.Operator == "eq" { // Request path for remove operation: members[value eq "12345"]
+				if memberId, ok := expr.CompareValue.(string); ok && op.Op == scim.PatchOperationRemove {
+					if _, ok := prexistingUsers[memberId]; !ok {
+						slog.Info("User is not part of the group. Skipping operation", "operation", "remove", "group", id, "user", memberId)
+						continue
+					}
+
+					if err := h.client.RemoveUserFromGroup(memberId, id); err != nil {
+						pushErrors += err.Error() + "\n"
+						slog.Warn("Error removing user from group", "user", memberId, "error", err)
+					}
+				}
+			} else {
+				slog.Info("unsupported members value expression", "expression", op.Path.ValueExpression)
+			}
+			continue
+		}
+
 		for _, singleVal := range casting.MultiValue[map[string]interface{}](op.Value) {
 			value := casting.SingleValue[string](singleVal["value"])
 
