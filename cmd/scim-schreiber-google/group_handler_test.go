@@ -15,8 +15,6 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/josegomezr/scim-schreiber-ldap/cmd/scim-schreiber-ldap/testhelpers"
 )
 
 import _ "embed"
@@ -42,9 +40,8 @@ var groupFilterStub string
 
 type SCIMGroupTestSuite struct {
 	suite.Suite
-	ldapContainer *testhelpers.LdapContainer
-	ctx           context.Context
-	server        http.Handler
+	ctx    context.Context
+	server http.Handler
 }
 
 func (suite *SCIMGroupTestSuite) SetupSuite() {
