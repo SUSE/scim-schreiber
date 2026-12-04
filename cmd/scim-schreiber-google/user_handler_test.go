@@ -27,7 +27,6 @@ const (
 
 type SCIMUserTestSuite struct {
 	suite.Suite
-	ctx    context.Context
 	server http.Handler
 }
 
@@ -42,8 +41,6 @@ func createLicenseClientWithoutCredentials() (*licensing.Service, error) {
 }
 
 func (suite *SCIMUserTestSuite) SetupSuite() {
-	suite.ctx = context.Background()
-
 	cfg := Config{
 		Domain: "dev.suse.com",
 	}
