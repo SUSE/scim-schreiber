@@ -1,0 +1,17 @@
+{
+  "schemas": ["urn:ietf:params:scim:schemas:core:2.0:Group"],
+  "id": "test-group",
+  "externalId": "test-group",
+  "displayName": "Team A",
+  "createdDateTime": "2026-12-02T10:00:00Z",
+  "members": [
+    {
+      "value": "f52201e8-1faa-4374-8ccf-9856e8c65eb1",
+      "display": "Jane Doe (jane@example.com)"
+    }
+  ],
+  "meta": {
+    "resourceType": "Group",
+    "location": "Groups/test-group"
+  }
+}

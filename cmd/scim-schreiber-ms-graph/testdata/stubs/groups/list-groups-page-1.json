@@ -1,0 +1,15 @@
+{
+  "value": [
+    {
+      "id": "group-1",
+      "displayName": "Group 1",
+      "createdDateTime": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "group-2",
+      "displayName": "Group 2",
+      "createdDateTime": "2026-12-01T11:00:00Z"
+    }
+  ],
+  "@odata.nextLink": "https://graph.microsoft.com/v1.0/groups/?$skiptoken=page2"
+}

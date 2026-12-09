@@ -1,0 +1,65 @@
+{
+  "schemas": ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
+  "totalResults": 3,
+  "itemsPerPage": 100,
+  "startIndex": 1,
+  "Resources": [
+    {
+      "schemas": [
+        "urn:ietf:params:scim:schemas:core:2.0:User",
+        "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User"
+      ],
+      "id": "user-1",
+      "externalId": "ext-user-1",
+      "userName": "aone",
+      "displayName": "Ana One",
+      "givenName": "Ana",
+      "surname": "One",
+      "mailNickname": "aone",
+      "userPrincipalName": "aone@example.com",
+      "accountEnabled": true,
+      "meta": {
+        "resourceType": "User",
+        "location": "Users/user-1"
+      }
+    },
+    {
+      "schemas": [
+        "urn:ietf:params:scim:schemas:core:2.0:User",
+        "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User"
+      ],
+      "id": "user-2",
+      "externalId": "ext-user-2",
+      "userName": "btwo",
+      "displayName": "Bob Two",
+      "givenName": "Bob",
+      "surname": "Two",
+      "mailNickname": "btwo",
+      "userPrincipalName": "btwo@example.com",
+      "accountEnabled": true,
+      "meta": {
+        "resourceType": "User",
+        "location": "Users/user-2"
+      }
+    },
+    {
+      "schemas": [
+        "urn:ietf:params:scim:schemas:core:2.0:User",
+        "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User"
+      ],
+      "id": "user-3",
+      "externalId": "ext-user-3",
+      "userName": "cthree",
+      "displayName": "Carla Three",
+      "givenName": "Carla",
+      "surname": "Three",
+      "mailNickname": "cthree",
+      "userPrincipalName": "cthree@example.com",
+      "accountEnabled": false,
+      "meta": {
+        "resourceType": "User",
+        "location": "Users/user-3"
+      }
+    }
+  ]
+}

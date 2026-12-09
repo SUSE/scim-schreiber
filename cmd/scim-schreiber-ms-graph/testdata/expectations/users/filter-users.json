@@ -1,0 +1,27 @@
+{
+  "schemas": ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
+  "totalResults": 1,
+  "itemsPerPage": 100,
+  "startIndex": 1,
+  "Resources": [
+    {
+      "schemas": [
+        "urn:ietf:params:scim:schemas:core:2.0:User",
+        "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User"
+      ],
+      "id": "f52201e8-1faa-4374-8ccf-9856e8c65eb1",
+      "externalId": "ext-1",
+      "userName": "jdoe",
+      "displayName": "John Doe",
+      "givenName": "John",
+      "surname": "Doe",
+      "mailNickname": "jdoe",
+      "userPrincipalName": "jdoe@example.com",
+      "accountEnabled": true,
+      "meta": {
+        "resourceType": "User",
+        "location": "Users/f52201e8-1faa-4374-8ccf-9856e8c65eb1"
+      }
+    }
+  ]
+}
