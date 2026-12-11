@@ -1,0 +1,25 @@
+{
+  "value": [
+    {
+      "id": "user-1",
+      "givenName": "Ana",
+      "surname": "One",
+      "displayName": "Ana One",
+      "mailNickname": "aone",
+      "userPrincipalName": "aone@example.com",
+      "accountEnabled": true,
+      "onPremisesImmutableId": "ext-user-1"
+    },
+    {
+      "id": "user-2",
+      "givenName": "Bob",
+      "surname": "Two",
+      "displayName": "Bob Two",
+      "mailNickname": "btwo",
+      "userPrincipalName": "btwo@example.com",
+      "accountEnabled": true,
+      "onPremisesImmutableId": "ext-user-2"
+    }
+  ],
+  "@odata.nextLink": "https://graph.microsoft.com/v1.0/users/?$skiptoken=page2"
+}

@@ -1,0 +1,11 @@
+{
+  "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"],
+  "userName": "jdoe",
+  "externalId": "ext-1",
+  "name": {
+    "givenName": "John",
+    "familyName": "Smith"
+  },
+  "displayName": "John Smith",
+  "active": false
+}

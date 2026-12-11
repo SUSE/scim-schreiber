@@ -1,0 +1,14 @@
+{
+  "value": [
+    {
+      "id": "user-3",
+      "givenName": "Carla",
+      "surname": "Three",
+      "displayName": "Carla Three",
+      "mailNickname": "cthree",
+      "userPrincipalName": "cthree@example.com",
+      "accountEnabled": false,
+      "onPremisesImmutableId": "ext-user-3"
+    }
+  ]
+}
