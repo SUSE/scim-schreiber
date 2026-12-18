@@ -35,6 +35,9 @@
     "User": {
       "userType": "Employee"
     },
+    "Senior_Leader": {
+      "senior_leaders": "senior leaders"
+    },
     "User1921": {
       "isSupervisor": false
     },
