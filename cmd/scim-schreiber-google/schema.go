@@ -86,5 +86,11 @@ var SchemaExtensionSUSEGoogleUser = schema.Schema{
 			Uniqueness: schema.AttributeUniquenessNone(),
 			Mutability: schema.AttributeMutabilityReadWrite(),
 		})),
+		schema.SimpleCoreAttribute(schema.SimpleStringParams(schema.StringParams{
+			Name:       "secondaryWorkforceManagerID",
+			Required:   false,
+			Uniqueness: schema.AttributeUniquenessNone(),
+			Mutability: schema.AttributeMutabilityReadWrite(),
+		})),
 	},
 }

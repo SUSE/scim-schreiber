@@ -29,6 +29,7 @@
       "isSupervisor": false,
       "jobFamily": "",
       "l3leader": "",
+      "secondaryWorkforceManagerID": "",
       "office": "",
       "workLocationType": "",
       "orgUnitPath": "/Authentik Staging",
