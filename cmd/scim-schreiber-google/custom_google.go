@@ -24,6 +24,10 @@ type L3Leader struct {
 	Value string `json:"L3_Leader,omitempty"`
 }
 
+type SecondaryWorkforceManagerID struct {
+	Value string `json:"senior_leaders,omitempty"`
+}
+
 type ProxyAddress struct {
 	Type  string `json:"type,omitempty"`
 	Value string `json:"value,omitempty"`
@@ -58,15 +62,16 @@ type Division struct {
 }
 
 type CustomFields struct {
-	JobFamily        JobFamily        `json:"Job_Family,omitempty"`
-	L3Leader         L3Leader         `json:"L3_Leader,omitempty"`
-	ProxyAddresses   ProxyAddresses   `json:"ProxyAddresses,omitempty"`
-	Region           Region           `json:"Region,omitempty"`
-	Office           Office           `json:"Region7281,omitempty"`
-	UserType         UserType         `json:"User,omitempty"`
-	IsSupervisor     IsSupervisor     `json:"User1921,omitempty"`
-	WorkLocationType WorkLocationType `json:"User2471,omitempty"`
-	Division         Division         `json:"User7951,omitempty"`
+	JobFamily                   JobFamily                   `json:"Job_Family,omitempty"`
+	L3Leader                    L3Leader                    `json:"L3_Leader,omitempty"`
+	ProxyAddresses              ProxyAddresses              `json:"ProxyAddresses,omitempty"`
+	Region                      Region                      `json:"Region,omitempty"`
+	Office                      Office                      `json:"Region7281,omitempty"`
+	SecondaryWorkforceManagerID SecondaryWorkforceManagerID `json:"Senior_Leader,omitempty"`
+	UserType                    UserType                    `json:"User,omitempty"`
+	IsSupervisor                IsSupervisor                `json:"User1921,omitempty"`
+	WorkLocationType            WorkLocationType            `json:"User2471,omitempty"`
+	Division                    Division                    `json:"User7951,omitempty"`
 }
 
 func (c *CustomFields) GetUserType() string {
@@ -195,6 +200,7 @@ func CustomSchemaSpec() []CustomSchema {
 			},
 		},
 
+		// TODO: confirmation from the GWS application owners Senior_Leader/senior_leaders are the correct API names
 		{
 			Name:        "Senior_Leader",
 			DisplayName: "Senior Leader",
@@ -398,6 +404,11 @@ func CustomResourceToUser(resourceAttrs map[string]interface{}, googleAddresses 
 		office = casting.SingleValue[string](val)
 	}
 
+	secondaryWorkforceManagerID := ""
+	if val, ok := utils.GetExtensionAttribute(resourceAttrs, SCHEMA_GOOGLE_USER, "secondaryWorkforceManagerID"); ok {
+		secondaryWorkforceManagerID = casting.SingleValue[string](val)
+	}
+
 	proxyAddr := make([]ProxyAddress, 0, len(aliases))
 
 	for _, alias := range aliases {
@@ -423,6 +434,9 @@ func CustomResourceToUser(resourceAttrs map[string]interface{}, googleAddresses 
 		Office: Office{
 			Value: office,
 		},
+		SecondaryWorkforceManagerID: SecondaryWorkforceManagerID{
+			Value: secondaryWorkforceManagerID,
+		},
 		UserType: UserType{
 			Value: utils.GetOptionalSingleAttribute(resourceAttrs, "userType"),
 		},
@@ -446,6 +460,7 @@ func UpdateSCIMExtensions(customFields CustomFields, googleExt map[string]interf
 	googleExt["l3leader"] = customFields.L3Leader.Value
 	googleExt["workLocationType"] = customFields.WorkLocationType.Value
 	googleExt["office"] = customFields.Office.Value
+	googleExt["secondaryWorkforceManagerID"] = customFields.SecondaryWorkforceManagerID.Value
 
 	enterpriseExt["division"] = customFields.Division.Value
 }
