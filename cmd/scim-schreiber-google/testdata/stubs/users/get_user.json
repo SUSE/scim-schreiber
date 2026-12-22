@@ -103,6 +103,9 @@
     },
     "L3_Leader" : {
       "L3_Leader" : "L3 Leader Name"
+    },
+    "Senior_Leader" : {
+      "senior_leaders" : "senior leaders"
     }
   }
 }

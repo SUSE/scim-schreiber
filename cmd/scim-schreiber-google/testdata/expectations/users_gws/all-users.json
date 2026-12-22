@@ -33,6 +33,7 @@
         "jobFamily": "",
         "l3leader": "",
         "office": "",
+        "secondaryWorkforceManagerID": "",
         "workLocationType": ""
       },
       "meta": {
@@ -73,6 +74,7 @@
         "jobFamily": "",
         "l3leader": "",
         "office": "",
+        "secondaryWorkforceManagerID": "",
         "workLocationType": ""
       },
       "meta": {

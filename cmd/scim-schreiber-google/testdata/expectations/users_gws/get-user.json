@@ -61,6 +61,7 @@
     "isSupervisor": true,
     "jobFamily": "IT Management",
     "l3leader": "L3 Leader Name",
+    "secondaryWorkforceManagerID": "senior leaders",
     "office": "BGOOH - Out of Home: Bulgaria",
     "workLocationType": "Home-Based"
   },
