@@ -1,7 +1,6 @@
 package main
 
 import (
-	"context"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -40,13 +39,10 @@ var groupFilterStub string
 
 type SCIMGroupTestSuite struct {
 	suite.Suite
-	ctx    context.Context
 	server http.Handler
 }
 
 func (suite *SCIMGroupTestSuite) SetupSuite() {
-	suite.ctx = context.Background()
-
 	cfg := Config{
 		Domain:                 "dev.suse.com",
 		IncludeMembersInGroups: true,
@@ -289,8 +285,4 @@ func (suite *SCIMGroupTestSuite) mock(t *testing.T, url string, status int, resp
 	})
 
 	gock.New(url).Reply(status).Body(file)
-}
-
-func (suite *SCIMGroupTestSuite) mockToken(t *testing.T) {
-	suite.mockOk(t, "https://oauth2.googleapis.com/token", "token.json")
 }
