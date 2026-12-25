@@ -1,0 +1,5 @@
+{
+  "schemas": ["urn:ietf:params:scim:schemas:core:2.0:Group"],
+  "externalId": "suseid-group-id",
+  "displayName": "Team B"
+}

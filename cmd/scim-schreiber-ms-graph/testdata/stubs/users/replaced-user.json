@@ -1,0 +1,10 @@
+{
+  "id": "f52201e8-1faa-4374-8ccf-9856e8c65eb1",
+  "givenName": "John",
+  "surname": "Smith",
+  "displayName": "John Smith",
+  "mailNickname": "jdoe",
+  "userPrincipalName": "jdoe@example.com",
+  "accountEnabled": false,
+  "onPremisesImmutableId": "ext-1"
+}

@@ -1,0 +1,44 @@
+{
+  "schemas": ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
+  "totalResults": 3,
+  "itemsPerPage": 100,
+  "startIndex": 1,
+  "Resources": [
+    {
+      "schemas": ["urn:ietf:params:scim:schemas:core:2.0:Group"],
+      "id": "group-1",
+      "externalId": "group-1",
+      "displayName": "Group 1",
+      "createdDateTime": "2026-12-01T10:00:00Z",
+      "members": [],
+      "meta": {
+        "resourceType": "Group",
+        "location": "Groups/group-1"
+      }
+    },
+    {
+      "schemas": ["urn:ietf:params:scim:schemas:core:2.0:Group"],
+      "id": "group-2",
+      "externalId": "group-2",
+      "displayName": "Group 2",
+      "createdDateTime": "2026-12-01T11:00:00Z",
+      "members": [],
+      "meta": {
+        "resourceType": "Group",
+        "location": "Groups/group-2"
+      }
+    },
+    {
+      "schemas": ["urn:ietf:params:scim:schemas:core:2.0:Group"],
+      "id": "group-3",
+      "externalId": "group-3",
+      "displayName": "Group 3",
+      "createdDateTime": "2026-12-01T12:00:00Z",
+      "members": [],
+      "meta": {
+        "resourceType": "Group",
+        "location": "Groups/group-3"
+      }
+    }
+  ]
+}

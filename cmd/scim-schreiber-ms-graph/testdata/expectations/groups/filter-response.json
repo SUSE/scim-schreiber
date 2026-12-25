@@ -1,0 +1,20 @@
+{
+  "schemas": ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
+  "totalResults": 1,
+  "itemsPerPage": 100,
+  "startIndex": 1,
+  "Resources": [
+    {
+      "schemas": ["urn:ietf:params:scim:schemas:core:2.0:Group"],
+      "id": "test-group",
+      "externalId": "test-group",
+      "displayName": "Team A",
+      "createdDateTime": "2026-12-02T10:00:00Z",
+      "members": [],
+      "meta": {
+        "resourceType": "Group",
+        "location": "Groups/test-group"
+      }
+    }
+  ]
+}

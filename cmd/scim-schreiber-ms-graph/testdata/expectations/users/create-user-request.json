@@ -1,0 +1,9 @@
+{
+  "givenName": "John",
+  "surname": "Doe",
+  "displayName": "John Doe",
+  "mailNickname": "jdoe",
+  "userPrincipalName": "jdoe@example.com",
+  "accountEnabled": true,
+  "onPremisesImmutableId": "ext-1"
+}
